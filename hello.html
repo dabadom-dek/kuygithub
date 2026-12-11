@@ -1,0 +1,37 @@
+echo "# test-3" >> README.md
+git init
+git add README.md
+git commit -m "first commit"
+git branch -M main
+git remote add origin https://github.com/darte95/test-3.git
+git push -u origin main
+
+
+
+----------------Fetch and rebase your local commits on top of origin/main:
+Bash
+
+git pull --rebase origin main
+
+----------------Fetch and rebase your local commits on top of origin/main:
+Bash
+git pull --rebase origin main
+(If you prefer a merge commit instead of rebasing, run git pull --no-rebase origin main.)Verification: The command finishes cleanly, or Git pauses and lists conflicted files with CONFLICT if both sides edited the same lines.
+
+----------------Resolve any merge/rebase conflicts (only if prompted):
+Open the conflicted files, keep the code you want, save them, stage them with git add <file>, and continue with:
+
+Bash
+git rebase --continue
+(Or git commit if using a merge.)Verification: git status shows no unmerged paths and no rebase in progress message.
+
+----------------Push your branch to GitHub:
+Bash
+git push -u origin main
+Verification: Git outputs main -> main without [rejected] and git status reports Your branch is up to date with 'origin/main'.
+
+----------------Alternative: Overwrite Remote main (Only If You Want to Discard Remote Changes)
+If the remote main branch has unwanted commits (such as an auto-generated README you do not need) and your local history should replace it completely:
+
+Bash
+git push --force-with-lease origin main
